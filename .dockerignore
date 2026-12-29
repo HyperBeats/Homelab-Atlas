@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.git/
+.github/
+.gitignore
+.env
+.env.*
+homelab.db
+homelab.db-wal
+homelab.db-shm
+docs/
+README.md
+SECURITY.md
+LICENSE
+*.log
+.DS_Store

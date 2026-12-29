@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+
+# Local SQLite database & WAL files
+homelab.db
+homelab.db-shm
+homelab.db-wal
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS / Misc
+.DS_Store
+*.log

@@ -1,0 +1,33 @@
+services:
+  homelab-map:
+    # Utilisez l'image pré-buildée sur GHCR :
+    # image: ghcr.io/hyperbeats/homelab-atlas:latest
+    # Ou buildez directement depuis les sources locales :
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: homelab-map
+    restart: unless-stopped
+    # Restreint par défaut à l'interface locale de l'hôte (derrière VPN ou reverse proxy).
+    # Pour exposer sur tout le LAN : remplacez par "3001:3001".
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      # Obligatoire : générez une clé de 64 caractères hex dans un fichier .env :
+      # HOMELAB_MASTER_KEY=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+      HOMELAB_MASTER_KEY: ${HOMELAB_MASTER_KEY:?Définissez HOMELAB_MASTER_KEY (min. 16 caractères) dans votre fichier .env}
+      HOMELAB_DB_PATH: /data/homelab.db
+      # Optionnel : compte admin prédéfini (sinon création via l'interface au 1er lancement)
+      # HOMELAB_ADMIN_USER: admin
+      # HOMELAB_ADMIN_PASSWORD: ${HOMELAB_ADMIN_PASSWORD}
+      # Optionnel : activer derrière un reverse proxy HTTPS
+      # HOMELAB_COOKIE_SECURE: "true"
+      # HOMELAB_SESSION_HOURS: "24"
+    volumes:
+      - homelab_map_data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  homelab_map_data:
+    driver: local
